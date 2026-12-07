@@ -6,7 +6,7 @@ demo probes are labeled and retained only as rejected records. They are not
 presented as source observations.
 
 Prepare the isolated demo from the project directory after following the
-[environment setup](../README.md#quick-start):
+[environment setup](../README.md#run-locally):
 
 ```sh
 weather-pipeline demo --output-dir artifacts/demo
@@ -28,7 +28,7 @@ The live dashboard remains in `data/tableau/` and represents a different snapsho
 
 | Time | Show | Explain and verify |
 | --- | --- | --- |
-| 0:00–0:40 | [Architecture](../README.md#architecture) and a raw observation envelope | The same path used for live API responses preserves original feature JSON, station ID, ingestion time, and batch identity. A saved manifest identifies the input for replay. |
+| 0:00–0:40 | [How it works](../README.md#how-it-works) and a raw observation envelope | The same path used for live API responses preserves original feature JSON, station ID, ingestion time, and batch identity. A saved manifest identifies the input for replay. |
 | 0:40–1:30 | Demo quality report, curated Parquet, and rejected-record output | Spark validates and normalizes the records. Missing optional measurements remain null. Valid duplicate keys are reduced deterministically; malformed probes are rejected with reasons. Confirm `input = accepted + rejected + duplicates`. |
 | 1:30–2:15 | [Data model](data-model.md) and the demo warehouse | One fact row represents one station at one UTC observation timestamp. Station and date dimensions support analytics. The version ledger orders corrections; batch audits and station checkpoints capture committed progress. |
 | 2:15–3:30 | Demo replay, failure, and incremental evidence | Compare the before/after warehouse snapshots for exact replay: facts, dimensions, version ledger, audit rows, and checkpoints must remain unchanged. The injected precommit failure must also preserve that state. Recovery loads the overlapping followup batch, adding only its new records and advancing checkpoints after commit. |
